@@ -1,0 +1,39 @@
+<div class="form-card">
+  <h2>Cadastrar usuário</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label>Nome</label>
+      <input type="text" formControlName="name" placeholder="Digite o nome" />
+      @if (form.get('name')?.touched && form.get('name')?.invalid) {
+        <small>Nome obrigatório com no mínimo 3 caracteres.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label>E-mail</label>
+      <input type="email" formControlName="email" placeholder="Digite o e-mail" />
+      @if (form.get('email')?.touched && form.get('email')?.invalid) {
+        <small>Digite um e-mail válido.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label>CPF</label>
+      <input type="text" formControlName="cpf" placeholder="000.000.000-00" />
+      @if (form.get('cpf')?.touched && form.get('cpf')?.invalid) {
+        <small>CPF deve estar no formato 000.000.000-00.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label>Telefone</label>
+      <input type="text" formControlName="phone" placeholder="(00) 00000-0000" />
+      @if (form.get('phone')?.touched && form.get('phone')?.invalid) {
+        <small>Telefone deve estar no formato (00) 00000-0000.</small>
+      }
+    </div>
+
+    <button type="submit">Salvar usuário</button>
+  </form>
+</div>

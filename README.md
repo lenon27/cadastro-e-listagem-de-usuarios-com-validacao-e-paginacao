@@ -1,59 +1,113 @@
-# AngularUsersFinal
+## Gerenciamento de Usuários - Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Projeto desenvolvido como teste técnico com foco em boas práticas, organização de código e funcionalidades modernas do Angular.
 
-## Development server
+---
 
-To start a local development server, run:
+## Funcionalidades
 
-```bash
+- ✅ Cadastro de usuários
+- ✅ Listagem de usuários
+- ✅ Remoção de usuários
+- ✅ Paginação da lista
+- ✅ Validação de formulário:
+  - Nome obrigatório (mínimo 3 caracteres)
+  - E-mail válido
+  - CPF no formato `000.000.000-00`
+  - Telefone no formato `(00) 00000-0000`
+- ✅ Interface responsiva
+- ✅ Separação de responsabilidades (inspirado em Nx Monorepo)
+
+---
+
+## Estrutura do Projeto
+
+O projeto foi organizado seguindo o conceito de modularização:
+
+
+### 📁 feature-users
+Responsável pela página principal da funcionalidade.
+
+### 📁 data-access-users
+Responsável pelos dados e regras de negócio (service e model).
+
+### 📁 ui
+Componentes visuais reutilizáveis (formulário e lista).
+
+---
+
+## Tecnologias utilizadas
+
+- Angular (Standalone Components)
+- TypeScript
+- Angular Signals
+- Reactive Forms
+- CSS
+
+---
+
+## Como rodar o projeto
+
+### 1. Clonar o repositório
+
+git clone https://github.com/seu-usuario/angular-users.git
+
+### 2. Acessar a pasta do projeto
+cd angular-users
+
+### 3. Instalar as dependências
+npm install
+
+### 4. Rodar o projeto
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 5. Acessar no navegador
+http://localhost:4200
 
-## Code scaffolding
+### Decisões técnicas
+Organização (inspirado em Nx Monorepo)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### O projeto foi estruturado separando responsabilidades em:
 
-```bash
-ng generate component component-name
-```
+feature → fluxo principal da funcionalidade
+data-access → acesso e manipulação de dados
+ui → componentes visuais
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Essa abordagem facilita manutenção, escalabilidade e reutilização.
 
-```bash
-ng generate --help
-```
+ Angular Signals
 
-## Building
+## Foi utilizado signal() para gerenciar o estado dos usuários de forma simples e reativa.
 
-To build the project run:
+ Paginação
 
-```bash
-ng build
-```
+## A listagem foi implementada com:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+controle de página atual
+total de páginas
+slice dos dados para exibição
+Validação de formulário
 
-## Running unit tests
+## Utilizado Reactive Forms com validações:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Validators.required
+Validators.email
+Validators.pattern
+ Melhorias em relação ao protótipo
+Interface mais organizada
+Feedback visual de erros
+Layout responsivo
+Separação em componentes reutilizáveis
+Paginação da listagem
+Código mais modular e escalável
 
-```bash
-ng test
-```
+## Conclusão
 
-## Running end-to-end tests
+O projeto foi desenvolvido com foco em:
 
-For end-to-end (e2e) testing, run:
+clareza de código
+boas práticas
+organização por responsabilidade
+facilidade de manutenção
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Autor: Desenvolvido por Lenon Moralli Lacerda

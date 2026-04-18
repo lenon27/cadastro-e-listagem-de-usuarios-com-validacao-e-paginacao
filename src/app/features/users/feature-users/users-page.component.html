@@ -1,0 +1,13 @@
+<div class="page">
+  <h1>Gerenciamento de Usuários</h1>
+  <p>Cadastro, validação e listagem paginada de usuários.</p>
+
+  <div class="content">
+    <app-user-form (save)="onSave($event)"></app-user-form>
+
+    <app-users-list
+      [users]="users()"
+      (deleteUser)="onDelete($event)">
+    </app-users-list>
+  </div>
+</div>
